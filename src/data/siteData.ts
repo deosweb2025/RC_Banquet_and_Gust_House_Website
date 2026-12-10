@@ -74,15 +74,15 @@ export const siteData = {
       secondaryCta: { label: "Book a Face-to-Face Visit", path: "/contact" },
       slides: [
         {
-          image: assets.images.pic25,
+          image: assets.enhanced.hero1,
           caption: "A warmly illuminated celebration entrance",
         },
         {
-          image: assets.images.pic29,
+          image: assets.enhanced.hero2,
           caption: "Chandelier-lit banquet hall",
         },
         {
-          image: assets.images.pic39,
+          image: assets.enhanced.hero3,
           caption: "Floral stage and celebration seating",
         },
       ],
@@ -159,7 +159,7 @@ export const siteData = {
       },
     ],
     images: {
-      main: assets.images.pic54,
+      main: assets.enhanced.aboutHeader,
       secondary: assets.images.pic50,
       terrace: assets.images.pic51,
     },

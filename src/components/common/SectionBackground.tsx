@@ -26,6 +26,14 @@ const footerSparkles = [
   { left: "88%", delay: 2.8, dur: 11.5, size: "h-1 w-1", color: "bg-cyan-200/50" },
 ];
 
+const chandelierGlints = [
+  { top: "14%", left: "12%", delay: 0.2, dur: 4.8 },
+  { top: "28%", left: "44%", delay: 1.6, dur: 5.4 },
+  { top: "18%", right: "14%", delay: 0.9, dur: 4.5 },
+  { bottom: "22%", left: "26%", delay: 2.3, dur: 5.8 },
+  { bottom: "16%", right: "22%", delay: 1.1, dur: 5.0 },
+];
+
 export default function SectionBackground({ variant }: SectionBackgroundProps) {
   if (variant === "about-bokeh") {
     return (
@@ -33,13 +41,75 @@ export default function SectionBackground({ variant }: SectionBackgroundProps) {
         className="pointer-events-none absolute inset-0 overflow-hidden"
         aria-hidden="true"
       >
+        {/* Soft Ivory-to-Ice-Cyan Luxury Wash */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse at 18% 20%, rgba(236, 254, 255, 0.9) 0%, rgba(255, 255, 255, 0.4) 55%, rgba(236, 254, 255, 0.7) 100%)",
+          }}
+        />
+
+        {/* Flowing Sheer Banquet Drapery Silk Ribbons */}
+        <motion.svg
+          viewBox="0 0 1440 520"
+          fill="none"
+          preserveAspectRatio="none"
+          animate={{ y: [0, -10, 0] }}
+          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute inset-x-0 top-0 h-full w-full opacity-55"
+        >
+          <defs>
+            <linearGradient id="silkCyanGold" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#06b6d4" stopOpacity="0" />
+              <stop offset="35%" stopColor="#0891b2" stopOpacity="0.18" />
+              <stop offset="68%" stopColor="#c59b27" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="#06b6d4" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="silkGoldCyan" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#c59b27" stopOpacity="0" />
+              <stop offset="45%" stopColor="#22d3ee" stopOpacity="0.16" />
+              <stop offset="75%" stopColor="#c59b27" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#22d3ee" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+
+          <motion.path
+            d="M-80 140 C 260 40, 560 280, 920 150 C 1180 60, 1340 160, 1520 110"
+            stroke="url(#silkCyanGold)"
+            strokeWidth="2"
+            animate={{
+              d: [
+                "M-80 140 C 260 40, 560 280, 920 150 C 1180 60, 1340 160, 1520 110",
+                "M-80 170 C 280 90, 540 240, 900 185 C 1160 110, 1360 125, 1520 145",
+                "M-80 140 C 260 40, 560 280, 920 150 C 1180 60, 1340 160, 1520 110",
+              ],
+            }}
+            transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <motion.path
+            d="M-60 360 C 300 440, 620 220, 980 350 C 1220 430, 1360 310, 1520 360"
+            stroke="url(#silkGoldCyan)"
+            strokeWidth="1.75"
+            animate={{
+              d: [
+                "M-60 360 C 300 440, 620 220, 980 350 C 1220 430, 1360 310, 1520 360",
+                "M-60 330 C 320 395, 600 265, 960 315 C 1200 375, 1380 345, 1520 325",
+                "M-60 360 C 300 440, 620 220, 980 350 C 1220 430, 1360 310, 1520 360",
+              ],
+            }}
+            transition={{ duration: 19, repeat: Infinity, ease: "easeInOut" }}
+          />
+        </motion.svg>
+
+        {/* Warm Champagne & Cyan Chandelier Bokeh */}
         {bokehLights.map((orb, idx) => (
           <motion.div
             key={idx}
             animate={{
               x: [0, orb.dx, -orb.dx * 0.5, 0],
               y: [0, orb.dy, -orb.dy * 0.5, 0],
-              scale: [1, 1.07, 0.96, 1],
+              scale: [1, 1.08, 0.96, 1],
             }}
             transition={{
               duration: orb.dur,
@@ -48,6 +118,35 @@ export default function SectionBackground({ variant }: SectionBackgroundProps) {
             }}
             className={`absolute rounded-full blur-3xl ${orb.size} ${orb.pos} ${orb.color}`}
           />
+        ))}
+
+        {/* Delicate 4-Point Chandelier Crystal Glints */}
+        {chandelierGlints.map((glint, idx) => (
+          <motion.span
+            key={idx}
+            style={{
+              top: glint.top,
+              left: glint.left,
+              right: glint.right,
+              bottom: glint.bottom,
+            }}
+            animate={{
+              opacity: [0, 0.75, 0],
+              scale: [0.5, 1.15, 0.5],
+              rotate: [0, 45, 90],
+            }}
+            transition={{
+              duration: glint.dur,
+              delay: glint.delay,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className="absolute h-3 w-3 text-amber-400/75"
+          >
+            <svg viewBox="0 0 24 24" className="h-full w-full fill-current">
+              <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z" />
+            </svg>
+          </motion.span>
         ))}
       </div>
     );

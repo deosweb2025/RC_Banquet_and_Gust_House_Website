@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { siteData } from "../../data/siteData";
 import Container from "../common/Container";
 import SectionHeading from "../common/SectionHeading";
@@ -8,6 +9,7 @@ import SectionBackground from "../common/SectionBackground";
 
 export default function AboutPreview() {
   const { aboutPreview } = siteData.home;
+  const reduceMotion = useReducedMotion();
 
   return (
     <section className="relative overflow-hidden py-16 lg:py-24 bg-white">
@@ -46,7 +48,13 @@ export default function AboutPreview() {
           </div>
 
           {/* Story Content */}
-          <div className="lg:col-span-6">
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, x: 36 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: reduceMotion ? 0 : 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6"
+          >
             <SectionHeading
               eyebrow={aboutPreview.eyebrow}
               heading={aboutPreview.heading}
@@ -83,7 +91,7 @@ export default function AboutPreview() {
                 <ArrowRight className="h-4 w-4 text-cyan-300" />
               </Link>
             </div>
-          </div>
+          </motion.div>
         </div>
       </Container>
     </section>

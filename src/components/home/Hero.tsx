@@ -80,7 +80,7 @@ export default function Hero() {
         ))}
 
         {/* Luxury Cyan & Champagne-Gold Vignette + Soft Text-Contrast Overlays */}
-        <div className="absolute inset-0 bg-gradient-to-b from-cyan-deep/20 via-cyan-deep/25 to-cyan-deep/50 sm:bg-gradient-to-r sm:from-cyan-deep/75 sm:via-cyan-deep/45 sm:to-cyan-deep/15" />
+        <div className="absolute inset-0 bg-gradient-to-b from-cyan-deep/45 via-cyan-deep/45 to-cyan-deep/60 sm:bg-gradient-to-r sm:from-cyan-deep/75 sm:via-cyan-deep/45 sm:to-cyan-deep/15" />
         <div className="absolute inset-0 bg-gradient-to-t from-cyan-deep/35 via-transparent to-cyan-deep/10 sm:from-cyan-deep/45 sm:to-cyan-deep/35" />
         <div
           className="absolute inset-0 opacity-50"
@@ -106,11 +106,11 @@ export default function Hero() {
             <span>{hero.eyebrow}</span>
           </div>
 
-          <h1 className="hero-heading mt-4 font-display text-[1.75rem] font-semibold leading-[1.1] tracking-tight text-white drop-shadow-md sm:mt-6 sm:text-5xl md:text-6xl lg:text-[4.25rem]">
+          <h1 className="hero-heading hero-heading-highlight mt-4 max-w-5xl font-display text-[1.9rem] font-medium leading-[1.02] tracking-tight drop-shadow-md sm:mt-6 sm:text-5xl md:text-6xl lg:text-[4.25rem]">
             {hero.heading}
           </h1>
 
-          <p className="hero-desc mt-4 max-w-2xl text-sm leading-relaxed text-white drop-shadow-sm sm:mt-6 sm:text-lg sm:text-cyan-50/90">
+          <p className="hero-desc mt-4 max-w-2xl text-base font-medium leading-relaxed text-white drop-shadow-sm sm:mt-6 sm:text-lg sm:text-cyan-50/90">
             {hero.description}
           </p>
 

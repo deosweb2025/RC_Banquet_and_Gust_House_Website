@@ -36,6 +36,44 @@
   scroll-margin-top: 5.5rem;
 }
 
+.hero-heading-highlight {
+  color: transparent;
+  background: linear-gradient(
+    110deg,
+    #ffffff 0%,
+    #ffffff 38%,
+    #f5dfa4 50%,
+    #ffffff 62%,
+    #ffffff 100%
+  );
+  background-size: 220% 100%;
+  background-position: 100% 50%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: heroHeadingShimmer 6s ease-in-out infinite;
+}
+
+@media (max-width: 639px) {
+  .hero-heading-highlight {
+    color: #ffffff;
+    background: none;
+    font-weight: 600;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8), 0 0 20px rgba(4, 29, 38, 0.65);
+    -webkit-text-fill-color: #ffffff;
+    animation: none;
+  }
+}
+
+@keyframes heroHeadingShimmer {
+  0%, 100% {
+    background-position: 100% 50%;
+  }
+  50% {
+    background-position: 0% 50%;
+  }
+}
+
 .custom-cursor {
   position: fixed;
   top: 0;

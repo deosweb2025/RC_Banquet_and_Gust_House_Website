@@ -61,6 +61,11 @@ import pic58 from "../assets/images/pic1 (58).jpeg";
 import pic59 from "../assets/images/pic1 (59).jpeg";
 import pic60 from "../assets/images/pic1 (60).jpeg";
 
+import hero1 from "../assets/images/enhanced/hero-1.jpg";
+import hero2 from "../assets/images/enhanced/hero-2.jpg";
+import hero3 from "../assets/images/enhanced/hero-3.jpg";
+import aboutHeader from "../assets/images/enhanced/about-header.jpg";
+
 import vid1 from "../assets/videos/videos1 (1).mp4";
 import vid2 from "../assets/videos/videos1 (2).mp4";
 import vid3 from "../assets/videos/videos1 (3).mp4";
@@ -72,6 +77,12 @@ import vid8 from "../assets/videos/videos1.mp4";
 
 export const assets = {
   logo: logoImg,
+  enhanced: {
+    hero1,
+    hero2,
+    hero3,
+    aboutHeader,
+  },
   images: {
     pic1,
     pic2,
