@@ -41,17 +41,21 @@
   background: linear-gradient(
     110deg,
     #ffffff 0%,
-    #ffffff 38%,
-    #f5dfa4 50%,
-    #ffffff 62%,
+    #ffffff 42%,
+    #f4e9cb 50%,
+    #ffffff 58%,
     #ffffff 100%
   );
-  background-size: 220% 100%;
+  background-size: 260% 100%;
   background-position: 100% 50%;
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: heroHeadingShimmer 6s ease-in-out infinite;
+  animation: heroHeadingShimmer 8s ease-in-out infinite;
+}
+
+.page-header-title {
+  animation-delay: 0.85s;
 }
 
 @media (max-width: 639px) {
@@ -71,6 +75,28 @@
   }
   50% {
     background-position: 0% 50%;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-heading-highlight:not(.page-header-title) {
+    animation-name: heroHeadingMobileReveal, heroHeadingShimmer;
+    animation-duration: 0.9s, 8s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1), ease-in-out;
+    animation-delay: 0s, 0.9s;
+    animation-iteration-count: 1, infinite;
+    animation-fill-mode: both, none;
+  }
+}
+
+@keyframes heroHeadingMobileReveal {
+  from {
+    clip-path: inset(100% 0 0);
+    transform: translateY(18px);
+  }
+  to {
+    clip-path: inset(0 0 0);
+    transform: translateY(0);
   }
 }
 

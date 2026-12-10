@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Phone, MapPin, Images, Film } from "lucide-react";
 import { siteData } from "../../data/siteData";
@@ -22,6 +22,30 @@ interface PageHeaderProps {
   breadcrumbLabel: string;
 }
 
+function PageHeaderTitle({
+  title,
+  className,
+}: {
+  title: string;
+  className: string;
+}) {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <motion.h1
+      initial={reduceMotion ? false : { clipPath: "inset(100% 0 0)", y: 18 }}
+      animate={{ clipPath: "inset(0% 0 0)", y: 0 }}
+      transition={{
+        duration: reduceMotion ? 0 : 0.85,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className={`page-header-title hero-heading-highlight ${className}`}
+    >
+      {title}
+    </motion.h1>
+  );
+}
+
 export default function PageHeader({
   variant,
   eyebrow,
@@ -38,8 +62,8 @@ export default function PageHeader({
         <Container className="relative z-10">
           <div className="grid items-center gap-9 lg:grid-cols-12 lg:gap-12">
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ y: 24 }}
+              animate={{ y: 0 }}
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-6"
             >
@@ -48,9 +72,10 @@ export default function PageHeader({
                 <span className="h-px w-8 bg-cyan-400" />
                 {eyebrow}
               </span>
-              <h1 className="mt-4 max-w-2xl font-display text-[2.4rem] font-semibold leading-[1.08] text-white sm:text-5xl lg:text-[3.45rem] xl:text-6xl">
-                {title}
-              </h1>
+              <PageHeaderTitle
+                title={title}
+                className="mt-4 max-w-2xl font-display text-[2.4rem] font-semibold leading-[1.08] sm:text-5xl lg:text-[3.45rem] xl:text-6xl"
+              />
               <p className="mt-5 max-w-lg text-base leading-relaxed text-cyan-100/85 sm:text-lg">
                 {subtitle}
               </p>
@@ -97,8 +122,8 @@ export default function PageHeader({
 
         <Container className="relative z-10 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 22 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.65 }}
             className="mx-auto max-w-3xl"
           >
@@ -110,9 +135,10 @@ export default function PageHeader({
               <span>{eyebrow}</span>
               <span className="h-px w-6 bg-cyan-400 sm:w-8" />
             </div>
-            <h1 className="mt-4 font-display text-3xl font-semibold leading-[1.12] text-white sm:text-5xl lg:text-[3.5rem]">
-              {title}
-            </h1>
+            <PageHeaderTitle
+              title={title}
+              className="mt-4 font-display text-3xl font-semibold leading-[1.12] sm:text-5xl lg:text-[3.5rem]"
+            />
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-cyan-50/95 sm:mt-5 sm:text-lg">
               {subtitle}
             </p>
@@ -136,8 +162,8 @@ export default function PageHeader({
         <Container className="relative z-10">
           <div className="grid items-center gap-9 lg:grid-cols-12 lg:gap-12">
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
+              initial={{ x: -20 }}
+              animate={{ x: 0 }}
               transition={{ duration: 0.65 }}
               className="lg:col-span-6"
             >
@@ -146,9 +172,10 @@ export default function PageHeader({
                 <span className="h-px w-8 bg-cyan-400" />
                 {eyebrow}
               </span>
-              <h1 className="mt-4 max-w-xl font-display text-4xl font-semibold leading-[1.08] text-white sm:text-5xl lg:text-[3.35rem] xl:text-6xl">
-                {title}
-              </h1>
+              <PageHeaderTitle
+                title={title}
+                className="mt-4 max-w-xl font-display text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-[3.35rem] xl:text-6xl"
+              />
               <p className="mt-4 max-w-lg text-base leading-relaxed text-cyan-100/85 sm:text-lg">
                 {subtitle}
               </p>
@@ -211,8 +238,8 @@ export default function PageHeader({
 
       <Container className="relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 20 }}
+          animate={{ y: 0 }}
           transition={{ duration: 0.65 }}
           className="max-w-3xl text-white"
         >
@@ -221,9 +248,10 @@ export default function PageHeader({
             <span className="h-px w-8 bg-cyan-400" />
             {eyebrow}
           </span>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold leading-[1.08] text-white sm:text-5xl lg:text-6xl">
-            {title}
-          </h1>
+          <PageHeaderTitle
+            title={title}
+            className="mt-4 max-w-3xl font-display text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-6xl"
+          />
           <p className="mt-4 max-w-xl text-base leading-relaxed text-cyan-100/90 sm:text-lg">
             {subtitle}
           </p>

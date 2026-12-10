@@ -38,7 +38,12 @@ export default function Hero() {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
       tl.from(".hero-eyebrow", { y: 18, opacity: 0, duration: 0.6 })
-        .from(".hero-heading", { y: 28, opacity: 0, duration: 0.75 }, "-=0.35")
+        .fromTo(
+          ".hero-heading",
+          { y: 22, clipPath: "inset(100% 0 0)" },
+          { y: 0, clipPath: "inset(0% 0 0)", duration: 0.85 },
+          "-=0.35"
+        )
         .from(".hero-desc", { y: 20, opacity: 0, duration: 0.65 }, "-=0.4")
         .from(".hero-cta", { y: 16, opacity: 0, duration: 0.55, stagger: 0.1 }, "-=0.35");
     }, heroRef);
@@ -80,7 +85,7 @@ export default function Hero() {
         ))}
 
         {/* Luxury Cyan & Champagne-Gold Vignette + Soft Text-Contrast Overlays */}
-        <div className="absolute inset-0 bg-gradient-to-b from-cyan-deep/45 via-cyan-deep/45 to-cyan-deep/60 sm:bg-gradient-to-r sm:from-cyan-deep/75 sm:via-cyan-deep/45 sm:to-cyan-deep/15" />
+        <div className="absolute inset-0 bg-gradient-to-b from-cyan-deep/55 via-cyan-deep/50 to-cyan-deep/65 sm:bg-gradient-to-r sm:from-cyan-deep/75 sm:via-cyan-deep/45 sm:to-cyan-deep/15" />
         <div className="absolute inset-0 bg-gradient-to-t from-cyan-deep/35 via-transparent to-cyan-deep/10 sm:from-cyan-deep/45 sm:to-cyan-deep/35" />
         <div
           className="absolute inset-0 opacity-50"
