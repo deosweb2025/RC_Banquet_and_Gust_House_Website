@@ -34,9 +34,11 @@ export default function Services() {
 
           <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {siteData.services.map((service) => (
-              <div
+              <Link
                 key={service.slug}
-                className="service-card-border shadow-sm hover:-translate-y-1 hover:shadow-xl hover:shadow-cyan-950/10"
+                to={`/services/${service.slug}`}
+                aria-label={`View ${service.shortTitle} details`}
+                className="service-card-border block shadow-sm hover:-translate-y-1 hover:shadow-xl hover:shadow-cyan-950/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-600"
               >
                 <div className="group flex h-full flex-col overflow-hidden rounded-[calc(1rem-1.5px)] bg-white">
                   <div className="relative aspect-[16/10] overflow-hidden bg-cyan-deep">
@@ -69,17 +71,14 @@ export default function Services() {
                     </ul>
 
                     <div className="mt-6 pt-2">
-                      <Link
-                        to={`/services/${service.slug}`}
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-700 transition-colors hover:text-cyan-900"
-                      >
+                      <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-700 transition-colors group-hover:text-cyan-900">
                         <span>View Facility Details</span>
                         <ArrowUpRight className="h-4 w-4" />
-                      </Link>
+                      </span>
                     </div>
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </Container>

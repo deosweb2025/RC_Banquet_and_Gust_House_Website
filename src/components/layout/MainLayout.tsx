@@ -25,7 +25,7 @@ export default function MainLayout() {
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const timer = window.setTimeout(() => setShowEntrance(false), 2700);
+    const timer = window.setTimeout(() => setShowEntrance(false), 1000);
 
     return () => {
       window.clearTimeout(timer);
