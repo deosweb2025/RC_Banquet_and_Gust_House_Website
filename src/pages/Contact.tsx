@@ -75,7 +75,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-cyan-800">
-                      Phone Numbers
+                      Phone Numbers · {siteData.company.proprietor}
                     </p>
                     <div className="mt-1 flex flex-col gap-1 text-base font-semibold text-slate-900">
                       <a

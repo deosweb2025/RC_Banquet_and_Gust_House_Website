@@ -23,6 +23,7 @@ export const siteData = {
     name: "R C BANQUET AND GUEST HOUSE",
     shortName: "R C BANQUET AND GUEST HOUSE",
     fullTitle: "R C BANQUET AND GUEST HOUSE",
+    proprietor: "Suvankar Das",
     established: "21.06.2018",
     establishedReadable: "21st June 2018",
     tagline: "Timeless Celebrations in the Heart of Kalikapur",
@@ -51,9 +52,12 @@ export const siteData = {
 
   location: {
     addressLine1: "841/A Rupanjali Park, Kalikapur Road",
+    landmark: "Kalikapur",
     city: "Kolkata",
+    state: "West Bengal",
     pincode: "700078",
-    shortAddress: "841/A Rupanjali Park, Kalikapur Road, Kolkata - 78",
+    shortAddress:
+      "841/A Rupanjali Park, Kalikapur Road (Landmark - Kalikapur), Kolkata, West Bengal - 700078",
     mapEmbedUrl:
       "https://www.google.com/maps?q=841/A+Rupanjali+Park+Kalikapur+Road+Kolkata+700078&output=embed",
     mapDirectionsUrl:

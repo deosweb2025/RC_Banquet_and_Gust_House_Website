@@ -113,6 +113,9 @@ export default function Footer() {
               <li className="flex items-start gap-3">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" />
                 <div className="flex flex-col gap-1">
+                  <span className="text-xs font-semibold text-cyan-300">
+                    {siteData.company.proprietor}
+                  </span>
                   <a
                     href={`tel:+91${siteData.contact.primaryPhone}`}
                     className="hover:text-cyan-300 transition-colors"
